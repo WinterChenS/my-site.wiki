@@ -70,7 +70,7 @@ nohup java -jar my-site-1.0.0.RELEASE.jar --spring.profiles.active=dev
 
 ```
 ## 生产环境 prod
-nohup java -jar my-site-1.0.0.RELEASE.jar --spring.profiles.active= prod
+nohup java -jar my-site-1.0.0.RELEASE.jar --spring.profiles.active=prod
 ```
 
 
