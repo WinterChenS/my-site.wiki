@@ -87,6 +87,44 @@ java -jar target/my-site-1.0.0.RELEASE.jar
 
 看到 Spring Boot 的启动日志后表明环境配置没有问题，接下来我们使用 DockerFile 构建镜像。
 
+
+## 直接使用已有镜像部署
+无需编译直接使用命令部署（已安装docker）：
+> 注意，环境变量需要按照自己实际的进行修改
+
+```
+docker run --name my-site -d -p 8089:8089 -e SPRING_DATASOURCE_DRUID_URL="jdbc:mysql://127.0.0.1:3306/lu_tale?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true" -e SPRING_DATASOURCE_DRUID_USERNAME="root" -e SPRING_DATASOURCE_DRUID_PASSWORD="root" -e QINIU_ACCESSKEY="" -e QINIU_SERECTKEY="" -e QINIU_BUCKET="" -e QINIU_CDN_URL="" winterchen:my-site
+```
+
+
+## 使用docker-compose部署
+无需编译直接使用命令部署（已安装docker以及docker-compose）：
+> 注意，环境变量需要按照自己实际的进行修改
+
+docker-compose.yml
+```
+version: '3'
+
+services:
+  delay-server:
+    container_name: my-site
+    image: winterchen/my-site
+    ports:
+      - "8089:8089"
+    volumes:
+      - "./log:/log"
+    environment:
+      SPRING_DATASOURCE_DRUID_URL: jdbc:mysql://127.0.0.1:3306/lu_tale?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true
+      SPRING_DATASOURCE_DRUID_USERNAME: root
+      SPRING_DATASOURCE_DRUID_PASSWORD: root
+      QINIU_ACCESSKEY: ""
+      QINIU_SERECTKEY: ""
+      QINIU_BUCKET: ""
+      QINIU_CDN_URL: ""
+```
+
+## 使用Dockerfile进行编译
+
 ```
 mvn package docker:build
 ```
