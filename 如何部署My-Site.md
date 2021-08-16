@@ -93,7 +93,7 @@ java -jar target/my-site-1.0.0.RELEASE.jar
 > 注意，环境变量需要按照自己实际的进行修改
 
 ```
-docker run --name my-site -d -p 8089:8089 -e SPRING_DATASOURCE_DRUID_URL="jdbc:mysql://127.0.0.1:3306/lu_tale?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true" -e SPRING_DATASOURCE_DRUID_USERNAME="root" -e SPRING_DATASOURCE_DRUID_PASSWORD="root" -e QINIU_ACCESSKEY="" -e QINIU_SERECTKEY="" -e QINIU_BUCKET="" -e QINIU_CDN_URL="" winterchen/my-site:latest
+docker run --name my-site -d -p 8080:8080 -e SPRING_DATASOURCE_DRUID_URL="jdbc:mysql://127.0.0.1:3306/lu_tale?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true" -e SPRING_DATASOURCE_DRUID_USERNAME="root" -e SPRING_DATASOURCE_DRUID_PASSWORD="root" -e QINIU_ACCESSKEY="" -e QINIU_SERECTKEY="" -e QINIU_BUCKET="" -e QINIU_CDN_URL="" winterchen/my-site:latest
 ```
 
 
@@ -110,7 +110,7 @@ services:
     container_name: my-site
     image: winterchen/my-site
     ports:
-      - "8089:8089"
+      - "8080:8080"
     volumes:
       - "./log:/log"
     environment:
