@@ -112,7 +112,7 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - "./log:/log"
+      - "./tmp:/tmp"
     environment:
       SPRING_DATASOURCE_DRUID_URL: jdbc:mysql://127.0.0.1:3306/lu_tale?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true
       SPRING_DATASOURCE_DRUID_USERNAME: root
