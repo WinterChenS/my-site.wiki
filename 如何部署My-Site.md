@@ -122,6 +122,10 @@ services:
       QINIU_BUCKET: ""
       QINIU_CDN_URL: ""
 ```
+然后运行：
+```
+docker-compose up -d
+```
 
 ## 使用Dockerfile进行编译
 
