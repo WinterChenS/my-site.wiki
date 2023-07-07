@@ -45,7 +45,7 @@ my-site
 * ACCESS_KEY：存取键
 * SECRET_KEY：秘钥
 * BUCKET：仓库名
-* QINIU_UPLOAD_SITE：外网访问地址
+* QINIU_CDN_URL：外网访问地址
 ![](http://ozlpw4ja9.bkt.clouddn.com/upload/2018/05/ojdat2446ghudqasfqc63afo5g.png)
 
 当然，也可以不使用七牛云，可以自己上传之后再贴进来，不过这样比较麻烦就是了！
